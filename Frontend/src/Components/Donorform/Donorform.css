@@ -1,0 +1,137 @@
+.form{
+    background-color: #fff;
+    border-radius: 25px;
+    flex-grow: 2;
+    margin: 25px 40px 25px 40px;
+    width: 1470px;
+    border: 1px solid #ccc;
+    align-items: center;
+}
+
+.title{
+    text-align: center;
+    color:#27374d;
+    
+}
+
+.sub-title{
+  margin-left: 35px;
+}
+
+.Rform{
+    margin-left: 20px;
+}
+  
+.container{
+  width: 95%;
+  margin: 30px;
+  height: auto;
+  background-color: lightgray;
+  padding: 40px;
+  border-radius: 35px;
+}
+
+  /* Style form headings */
+  h2 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  
+  /* Style form input fields */
+  label {
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  
+  input[type="text"],
+  input[type="password"],
+  input[type="number"],
+  input[type="email"],
+  input[type="url"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Ensure padding and border are included in width */
+  }
+  
+  input[type="radio"] {
+    margin-right: 10px;
+    margin-bottom: 15px;
+  }
+  
+
+.first-two-inputs{
+    margin-left: 10px;
+    width: 35px;
+}
+
+  /* Style checkboxes and radio buttons */
+  input[type="checkbox"] {
+    margin-right: 10px;
+    margin-bottom: 15px;
+    justify-content: space-between;
+  }
+  
+  /* Style submit button */
+  button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+  
+  button[type="submit"]:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Style date picker */
+  .react-datepicker-wrapper {
+    width: 100%;
+  }
+  
+  /* Style form dividers */
+  hr {
+    border: 0;
+    border-top: 1px solid #ccc;
+    margin: 20px 0;
+  }
+
+.referrals{
+    display: flex;
+    
+}
+  
+.date-time{
+    display: flex;
+    margin: 20px 35px 0 30px;
+}
+
+.flex-items{
+    display: flex;
+    margin: 20px 0 0 0;
+    justify-content: space-between;
+}
+
+.item{
+    margin-left: 15px;
+}
+
+.items{
+    display:flex;
+}
+.offer{
+    display: flex;
+    margin-right: 15px;
+}

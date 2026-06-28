@@ -1,0 +1,310 @@
+CREATE DATABASE PROJECT;
+USE PROJECT;
+
+CREATE TABLE TransplantCoordinator (
+TCID VARCHAR(10) PRIMARY KEY,
+TName VARCHAR(10),
+Hospital VARCHAR(25),
+ContactNo INT,
+Email VARCHAR(25)
+);
+
+CREATE TABLE Donor (
+DonorNo VARCHAR(10) PRIMARY KEY,
+TCID VARCHAR(10),
+DName VARCHAR(20),
+Age INT,
+DOB DATE,
+SEX CHAR,
+FOREIGN KEY (TCID) REFERENCES TransplantCoordinator (TCID)
+);
+
+
+
+CREATE TABLE Donor_Contact (
+DonorNo VARCHAR(10),
+ContactNo INT,
+FOREIGN KEY (DonorNo) REFERENCES Donor (DonorNo)
+);
+
+CREATE TABLE Donor_NextOfKin (
+DonorNo VARCHAR(10),
+KName VARCHAR(20),
+ContactNo INT,
+Realtionship VARCHAR(20),
+FOREIGN KEY (DonorNo) REFERENCES Donor (DonorNo)
+);
+
+
+CREATE TABLE DMedical_Info (
+DonorNo VARCHAR(10),
+DMIID VARCHAR(10) PRIMARY KEY,
+BMI INT,
+Girth INT,
+Weight INT,
+Height INT,
+Blood_Group VARCHAR(5),
+FOREIGN KEY (DonorNo) REFERENCES Donor (DonorNo)
+);
+
+CREATE TABLE Consent (
+DonorNo VARCHAR(10),
+Transplant BOOLEAN,
+Academic_Research BOOLEAN,
+Clinical_Audit BOOLEAN,
+FOREIGN KEY (DonorNo) REFERENCES Donor (DonorNo)
+);
+
+CREATE TABLE Drugs (
+DMIID VARCHAR(10),
+Smoker BOOLEAN,
+Cigarettes_per_day INT,
+Alcohol_Intake BOOLEAN,
+Alcohol_Intake_Units INT,
+Antibiotics VARCHAR(30),
+Other_Drugs VARCHAR(45),
+Adrenaline_StartDate DATE,
+Adrenaline_Dilution INT,
+Noradrenaline_StartDate DATE,
+Noradrenaline_Dilution INT,
+Vasopressin_StartDate DATE,
+Vasopressin_Dilution INT,
+FOREIGN KEY (DMIID) REFERENCES DMedical_Info (DMIID)
+);
+
+CREATE TABLE Retrieval_Data (
+DMIID VARCHAR(10),
+RTime TIME,
+PrblmDrngRetrvl VARCHAR(45),
+EstThtrTime TIME,
+Consultant VARCHAR(25),
+SpclRequest VARCHAR(35),
+Travel_Time TIME,
+RsnForNotSplit VARCHAR(45),
+Accepted BOOLEAN,
+DonorStratTime TIME,
+CrossClampTime TIME,
+OncallConsultant VARCHAR(25),
+LiverOnIce TIME,
+ FOREIGN KEY (DMIID) REFERENCES DMedical_Info (DMIID)
+ );
+
+CREATE TABLE BloodResult (
+DMIID VARCHAR(10),
+Amylase INT,
+Globulin INT,
+TotProtien INT,
+Bilirubin INT,
+ALK_PHOS INT,
+Mg INT,
+Ca INT,
+Albumin INT,
+AST INT,
+GGT INT,
+Gulucose INT,
+Phospate INT,
+ALT INT,
+FOREIGN KEY (DMIID) REFERENCES DMedical_Info (DMIID)
+);
+
+CREATE TABLE BloodGases (
+DMIID VARCHAR(10),
+Bicarbonate INT,
+BE INT,
+Lactate INT,
+SATS INT,
+FiO2 INT,
+PPEP INT,
+BTime TIME,
+BDate DATE,
+pH INT,
+PCO2 INT,
+PO2 INT,
+FOREIGN KEY (DMIID) REFERENCES DMedical_Info (DMIID)
+);
+
+CREATE TABLE CFInfo (
+DMIID VARCHAR(10),
+NA INT,
+AST INT,
+BU INT,
+ALT INT,
+ALP INT,
+GGT INT,
+WBC INT,
+BILI_TOTAL INT,
+BILI_DIRECT INT,
+BILI_INDIRECT INT,
+CRP INT,
+SCR INT,
+FOREIGN KEY (DMIID) REFERENCES DMedical_Info (DMIID)
+);
+
+CREATE TABLE Virology (
+DMIID VARCHAR(10),
+HepC BOOLEAN,
+Syphillis BOOLEAN,
+HTLV BOOLEAN,
+EBV BOOLEAN,
+CMV BOOLEAN,
+HIV BOOLEAN,
+HepBCoreAntbdy BOOLEAN,
+HepBSrfcAntbdy BOOLEAN,
+PreTransSample BOOLEAN,
+Transfused BOOLEAN,
+TOXO BOOLEAN,
+FOREIGN KEY (DMIID) REFERENCES DMedical_Info (DMIID)
+);
+
+CREATE TABLE Haemodynamics (
+DMIID VARCHAR(10),
+HighestBP VARCHAR(10),
+BloodTransfusion BOOLEAN,
+CardiacArrest BOOLEAN,
+DownTime TIME,
+CVP INT,
+RespArrest BOOLEAN,
+HypoTension BOOLEAN,
+HR 	INT,
+Temp INT,
+CurrentBP VARCHAR(10),
+LowestBP VARCHAR(10),
+HyperTension BOOLEAN,
+UrineOutput BOOLEAN,
+FOREIGN KEY (DMIID) REFERENCES DMedical_Info (DMIID)
+);  
+
+CREATE TABLE OfferingOrgans (
+DonorNo VARCHAR(10),
+Liver BOOLEAN,
+Lobe_L_R BOOLEAN,
+Liver_Kidney BOOLEAN,
+Liver_Bowel BOOLEAN,
+IB BOOLEAN,
+FOREIGN KEY (DonorNo) REFERENCES Donor (DonorNo)
+);
+
+
+
+CREATE TABLE Recipient (
+RID VARCHAR(10) PRIMARY KEY,
+RMID VARCHAR(10),
+RCID VARCHAR(10) ,
+Rname VARCHAR(25),
+Address VARCHAR(40),
+Sex CHAR,
+Age INT,
+DOB DATE,
+
+FOREIGN KEY (RCID) REFERENCES RecipientCenter (RCID)
+);
+
+ALTER TABLE Recipient
+ADD FOREIGN KEY (RMID) REFERENCES RMedical_Info (RMID);
+
+CREATE TABLE Recipient_Contact (
+RID VARCHAR(10),
+ContactNo INT,
+FOREIGN KEY (RID) REFERENCES Recipient (RID)
+);
+
+CREATE TABLE Recipient_NextOfKin (
+RID VARCHAR(10),
+KName VARCHAR(20),
+ContactNo INT,
+Realtionship VARCHAR(20),
+FOREIGN KEY (RID) REFERENCES Recipient (RID)
+);
+
+CREATE TABLE RMedical_Info (
+RMID VARCHAR(10) PRIMARY KEY,
+RID VARCHAR(10),
+Blood_Group VARCHAR(10),
+Weight INT,
+Height INT,
+Waist INT,
+BMI INT,
+Comorbidity VARCHAR(25),
+CauseForCirrhosis VARCHAR(45),
+IndicationForLT VARCHAR(45),
+CHILDScore INT,
+MELDScore INT,
+FOREIGN KEY (RID) REFERENCES Recipient (RID)
+);
+
+CREATE TABLE Refferals (
+RID VARCHAR(10),
+Cardio BOOLEAN,
+Endocrinologist BOOLEAN,
+Anesthetic BOOLEAN,
+OMFSurgeon BOOLEAN,
+Phychiatrist BOOLEAN,
+Physician BOOLEAN,
+Nutrition BOOLEAN,
+FOREIGN KEY (RID) REFERENCES Recipient (RID)
+);
+
+CREATE TABLE RecipientCenter (
+RCID VARCHAR(10) PRIMARY KEY,
+RName VARCHAR(10),
+Hospital VARCHAR(25),
+Location VARCHAR(25),
+ContactNo INT,
+Email VARCHAR(25)
+);
+
+CREATE TABLE TransplantSurgeon (
+TSID VARCHAR(10) PRIMARY KEY,
+RegisterNo VARCHAR(10),
+TName VARCHAR(25),
+Email VARCHAR(25),
+Availability VARCHAR(20),
+YearOfExperience INT,
+AreasOfExpertise VARCHAR(50),
+SurgicalSkills VARCHAR(50)
+);
+
+CREATE TABLE TS_Contact (
+TSID VARCHAR(10),
+ContactNo INT,
+FOREIGN KEY (TSID) REFERENCES TransplantSurgeon (TSID)
+);
+
+CREATE TABLE Donor_Qualifications (
+TSID VARCHAR(10),
+Educational VARCHAR(100),
+Proffesional VARCHAR(100),
+FOREIGN KEY (TSID) REFERENCES TransplantSurgeon (TSID)
+);
+
+CREATE TABLE TransplantRecord (
+TRID VARCHAR(10) PRIMARY KEY,
+DonorNo VARCHAR(10),
+RID VARCHAR(10),
+DName VARCHAR(25),
+RName VARCHAR(25),
+TDate DATE,
+TTime TIME,
+Surgeons VARCHAR(50),
+TStatus VARCHAR(10),
+FOREIGN KEY (RID) REFERENCES Recipient (RID),
+FOREIGN KEY (DonorNo) REFERENCES Donor (DonorNo)
+);
+
+CREATE TABLE Message (
+MID VARCHAR(10) PRIMARY KEY,
+RID VARCHAR(10),
+TSID VARCHAR(10),
+Message VARCHAR(500),
+Sender VARCHAR(25),
+Reciever VARCHAR(25),
+FOREIGN KEY (RID) REFERENCES Recipient (RID),
+FOREIGN KEY (TSID) REFERENCES TransplantSurgeon (TSID)
+);
+
+
+
+
+
+
+

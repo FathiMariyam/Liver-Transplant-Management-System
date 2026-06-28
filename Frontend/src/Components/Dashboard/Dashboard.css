@@ -1,0 +1,12 @@
+.content {
+    display: flex;
+  }
+  
+  /* Adjust width of Sidebar and RecipientForm as needed */
+  .Sidebar {
+    width: 250px; /* Example width */
+  }
+  
+  .Recipientform {
+    flex-grow: 1; /* Takes remaining space */
+  }
